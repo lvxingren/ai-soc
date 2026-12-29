@@ -1,0 +1,15 @@
+[Unit]
+Description=AI-SOC platform (ingest/clean/clickhouse/detect)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-soc
+ExecStart=/opt/ai-soc/ai-soc -addr :8090 -config /opt/ai-soc/config.json
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

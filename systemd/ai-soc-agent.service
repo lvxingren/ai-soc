@@ -1,0 +1,15 @@
+[Unit]
+Description=AI-SOC log collection agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-soc-agent
+ExecStart=/opt/ai-soc-agent/ai-soc-agent -c /opt/ai-soc-agent/agent.json
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,35 @@
+[Unit]
+Description=AI-SOC · 日志采集清洗与设备失效检测平台 — Linux/systemd 部署
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 工作目录必须是部署目录：config.json / agent-configs.json 均为相对路径
+WorkingDirectory=/opt/ai-soc
+ExecStart=/opt/ai-soc/ai-soc -addr 0.0.0.0:8090 -config /opt/ai-soc/config.json
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=65535
+
+# 基础沙箱（照 easm 惯例）：仅允许写部署目录，隐藏宿主机家目录与临时目录
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+# 降权运行（可选）：useradd -r -s /usr/sbin/nologin aisoc && chown -R aisoc:aisoc /opt/ai-soc
+# User=aisoc
+# Group=aisoc
+# NoNewPrivileges=true
+
+# 日志重定向到文件（systemd 240+ 支持 append:）
+StandardOutput=append:/opt/ai-soc/data/ai-soc.log
+StandardError=append:/opt/ai-soc/data/ai-soc.log
+
+[Install]
+WantedBy=multi-user.target

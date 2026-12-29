@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-28T10:00:00Z","src_ip":"10.1.2.4","src_port":40011,"dst_ip":"10.0.0.8","dst_port":443,"protocol":"tcp","uri":"/.env","method":"GET","status":404,"action":"block"}
+{"timestamp":"2026-12-28T10:00:03Z","src_ip":"10.1.2.9","src_port":40012,"dst_ip":"10.0.0.8","dst_port":443,"protocol":"tcp","uri":"/a?id=1 union select 1","method":"GET","status":200,"action":"pass","user_id":"u100"}

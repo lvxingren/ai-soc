@@ -1,0 +1,27 @@
+{
+  "agent_id": "web-01",
+  "platform": "http://127.0.0.1:8090",
+  "token": "",
+  "sources": [
+    {
+      "name": "safeline-waf",
+      "layer": "waf",
+      "paths": ["/var/log/safeline/*.log"],
+      "dirs": [],
+      "from_beginning": false
+    },
+    {
+      "name": "nginx-access",
+      "layer": "app",
+      "paths": [],
+      "dirs": ["/var/log/nginx"],
+      "from_beginning": false
+    }
+  ],
+  "batch_size": 500,
+  "flush_interval": "2s",
+  "poll_interval": "1s",
+  "heartbeat_interval": "10s",
+  "spool_dir": "./spool",
+  "state_file": "./agent-state.json"
+}

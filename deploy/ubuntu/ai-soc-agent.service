@@ -1,0 +1,25 @@
+[Unit]
+Description=AI-SOC · 日志采集 agent — Linux/systemd 部署
+After=network-online.target ai-soc.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-soc
+ExecStart=/opt/ai-soc/ai-soc-agent -c /opt/ai-soc/agent.json
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=65535
+
+# agent 需读业务日志目录：按实际采集路径放宽 ReadOnlyPaths/ReadWritePaths
+ProtectHome=true
+ProtectSystem=full
+PrivateTmp=true
+
+# 日志重定向到文件
+StandardOutput=append:/opt/ai-soc/data/ai-soc-agent.log
+StandardError=append:/opt/ai-soc/data/ai-soc-agent.log
+
+[Install]
+WantedBy=multi-user.target

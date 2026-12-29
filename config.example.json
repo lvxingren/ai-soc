@@ -1,0 +1,30 @@
+{
+  "clickhouse": {
+    "url": "",
+    "database": "aisoc",
+    "username": "",
+    "password": "",
+    "timeout_sec": 10
+  },
+  "ingest": {
+    "token": "",
+    "max_batch": 2000
+  },
+  "detect": {
+    "silence_window": "5m",
+    "parse_drop_pp": 20,
+    "block_drop_pp": 30,
+    "cross_window": "60s",
+    "error_spike_ratio": 5,
+    "tick_period": "10s",
+    "baseline_window": "30m"
+  },
+  "query": {
+    "default_range": "24h",
+    "max_range": "720h",
+    "max_limit": 500
+  },
+  "retention_days": 90,
+  "clean_rule_ver": 1,
+  "detect_rule_ver": 1
+}

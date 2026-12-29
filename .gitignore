@@ -1,0 +1,12 @@
+internal/web/spa/build/*
+!internal/web/spa/build/index.html
+dist/
+agent-configs.json
+spool/
+agent-state.json
+
+# 运行时产物与凭据类（不入库）
+/ai-soc
+/ai-soc-agent
+auth-users.json
+/config.json

@@ -1,0 +1,13 @@
+{
+  "agent_id": "demo-host",
+  "platform": "http://127.0.0.1:8095",
+  "sources": [
+    {"name": "nginx-demo", "layer": "app", "paths": ["demo/logs/access.log"], "from_beginning": true},
+    {"name": "waf-demo", "layer": "waf", "paths": ["demo/logs/waf.log"], "from_beginning": true}
+  ],
+  "batch_size": 100,
+  "poll_interval": "1s",
+  "heartbeat_interval": "5s",
+  "spool_dir": "demo/spool",
+  "state_file": "demo/agent-state.json"
+}
